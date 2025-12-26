@@ -1,19 +1,30 @@
-import kz.lab.project1.TransactionInterface;
-import kz.lab.project1.TransactionService;
+package kz.lab.project1;
 
-void main() {
-    IO.println("Project1...");
+public class Main {
 
-    // Код по умолчанию работает в режиме MODE1
-    TransactionInterface transactionInterface = new TransactionService();
+    public static void main(String[] args) {
 
-    String cardNumber = "4111111111111111";
-    long amount = 100;
-    String transactionId = transactionInterface.startTransaction(cardNumber, amount);
+        System.out.println("Project1...");
 
-    IO.println(String.format("TransactionId: %s", transactionId));
+        String cardNumber = "4111111111111111";
+        long amount = 100;
 
-    boolean success = true;
-    String result = transactionInterface.completeTransaction(transactionId, success);
-    IO.println(String.format("Result: %s", result));
+        // MODE1
+        TransactionInterface serviceMode1 =
+                new TransactionService(TransactionMode.MODE1);
+
+        String tx1 = serviceMode1.startTransaction(cardNumber, amount);
+        System.out.println("MODE1 TransactionId: " + tx1);
+        System.out.println("MODE1 Result: " +
+                serviceMode1.completeTransaction(tx1, true));
+
+        // MODE2
+        TransactionInterface serviceMode2 =
+                new TransactionService(TransactionMode.MODE2);
+
+        String tx2 = serviceMode2.startTransaction(cardNumber, amount);
+        System.out.println("MODE2 TransactionId: " + tx2);
+        System.out.println("MODE2 Result: " +
+                serviceMode2.completeTransaction(tx2, true));
+    }
 }
